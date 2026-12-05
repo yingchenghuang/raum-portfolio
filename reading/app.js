@@ -6,7 +6,7 @@ const categories = [
 
 const state = { books: [], covers: {}, filtered: [], category: 'all', query: '', selected: null, visibleCount: 60 };
 const $ = (selector) => document.querySelector(selector);
-const DATA_VERSION = '20261205-2';
+const DATA_VERSION = '20261205-3';
 const UPDATED_NOTE_IDS = new Set(["0222","0223","0224","0225","1026","1028","1029","1030","1056","1057","0185","0498"]);
 
 async function loadBooks(){
@@ -118,7 +118,6 @@ function noteBucket(id){ let hash=5381; for(const char of id) hash=((hash<<5)+ha
 let noteUpdatesPromise;
 function loadNoteUpdate(book){
   if(["1151","1152"].includes(book.n)) return fetch(`notes/updates-20261205.json?v=${DATA_VERSION}`).then(response => response.ok ? response.json() : {}).then(updates => updates[book.u] || null);
-  if(book.n==="1150") return fetch(`notes/updates-20261125.json?v=${DATA_VERSION}`).then(response => response.ok ? response.json() : {}).then(updates => updates[book.u] || null);
   if(Number(book.n)>=1131 || ['0087','0504'].includes(book.n)) return fetch(`notes/updates-20261115.json?v=${DATA_VERSION}`).then(response => response.ok ? response.json() : {}).then(updates => updates[book.u] || null).catch(() => null);
   if(Number(book.n)<1116 && !UPDATED_NOTE_IDS.has(book.n)) return Promise.resolve(null);
   noteUpdatesPromise ??= fetch(`notes/updates-20260926.json?v=${DATA_VERSION}`).then(response => response.ok ? response.json() : {}).catch(() => ({}));
