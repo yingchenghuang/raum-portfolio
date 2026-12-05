@@ -5,7 +5,7 @@ const categories = [
 ];
 const $ = selector => document.querySelector(selector);
 const escapeHtml = (value='') => String(value).replace(/[&<>'"]/g,char=>({'&':'&amp;','<':'&lt;','>':'&gt;',"'":'&#39;','"':'&quot;'}[char]));
-const DATA_VERSION = '20261125-2';
+const DATA_VERSION = '20261205-1';
 const UPDATED_NOTE_IDS = new Set(["0222","0223","0224","0225","1026","1028","1029","1030","1056","1057","0185","0498"]);
 function noteBucket(id){ let hash=5381; for(const char of id) hash=((hash<<5)+hash)^char.charCodeAt(0); return (hash>>>0)%128; }
 
@@ -40,6 +40,10 @@ function videoActionLabel(book){
 }
 async function loadNote(book){
   let page=null;
+  if(["1151","1152"].includes(book.n)){
+    const latest=await fetch(`notes/updates-20261205.json?v=${DATA_VERSION}`);
+    if(latest.ok) page=(await latest.json())[book.u]||null;
+  }
   if(book.n==='1150'){
     const latest=await fetch(`notes/updates-20261125.json?v=${DATA_VERSION}`);
     if(latest.ok) page=(await latest.json())[book.u]||null;
