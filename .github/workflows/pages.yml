@@ -221,6 +221,9 @@ jobs:
       - name: Sync writing 151
         run: node .github/scripts/sync-writing-151-20261130.mjs
 
+      - name: Sync writing 152
+        run: node .github/scripts/sync-writing-152-20261206.mjs
+
       - name: Upload site
         uses: actions/upload-pages-artifact@v3
         with:
